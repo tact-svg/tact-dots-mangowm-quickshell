@@ -1,0 +1,31 @@
+{
+  "accent": "#cba6f7",
+  "barOpacity": 0.92,
+  "popupOpacity": 0.95,
+  "blurEnabled": true,
+  "barHeight": 38,
+  "pillRadius": 14,
+  "barMarginTop": 8,
+  "barMarginSide": 12,
+  "showWorkspaces": true,
+  "tagCount": 9,
+  "showLayout": true,
+  "showTitle": true,
+  "showTray": true,
+  "showWifi": true,
+  "showBluetooth": true,
+  "showBrightness": true,
+  "showAudio": true,
+  "showBattery": true,
+  "wallpaperPath": "/home/tact/Pictures/Wallpapers/nsxznxggrqdg1.png",
+  "dockEnabled": true,
+  "pinnedApps": [
+    "foot.desktop",
+    "org.vinegarhq.Sober",
+    "dev.vencord.Vesktop",
+    "steam",
+    "google-chrome-canary",
+    "com.heroicgameslauncher.hgl",
+    "Metrolist"
+  ]
+}
