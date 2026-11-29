@@ -10,7 +10,7 @@
   "showWorkspaces": true,
   "tagCount": 9,
   "showLayout": true,
-  "showTitle": true,
+  "showTitle": false,
   "showTray": true,
   "showWifi": true,
   "showBluetooth": true,
@@ -19,6 +19,7 @@
   "showBattery": true,
   "wallpaperPath": "/home/tact/Pictures/Wallpapers/nsxznxggrqdg1.png",
   "dockEnabled": true,
+  "dockMode": "smarthide",
   "pinnedApps": [
     "foot.desktop",
     "org.vinegarhq.Sober",

@@ -8,6 +8,7 @@ Singleton {
 
     property string activePopup: ""
    property bool dockEnabled: false
+    property string dockMode: "always"
    property var pinnedApps: []
 
     property string uptimeText: "up ..."
@@ -52,6 +53,8 @@ Singleton {
         return (pinnedApps || []).indexOf(appId) !== -1;
     }
 
+    function setDockMode(mode) { if (["always","autohide","smarthide"].indexOf(mode)!==-1) { dockMode = mode; saveSettings(); } }
+
     function togglePin(appId) {
         if (!appId) return;
         const cur = Array.from(pinnedApps || []);
@@ -88,6 +91,7 @@ Singleton {
             showBattery: Theme.showBattery,
             wallpaperPath: Theme.wallpaperPath,
            dockEnabled: dockEnabled,
+            dockMode: dockMode,
            pinnedApps: pinnedApps
         };
         saverProc.command = ["python3", "-c",
@@ -262,6 +266,7 @@ Singleton {
                     if (d.showAudio !== undefined) Theme.showAudio = d.showAudio;
                     if (d.showBattery !== undefined) Theme.showBattery = d.showBattery;
                     if (d.dockEnabled !== undefined) root.dockEnabled = Boolean(d.dockEnabled);
+                    if (typeof d.dockMode === "string" && ["always","autohide","smarthide"].indexOf(d.dockMode)!==-1) root.dockMode = d.dockMode;
                    if (Array.isArray(d.pinnedApps)) root.pinnedApps = d.pinnedApps.filter(x => typeof x === "string" && x.length > 0);
                    if (d.wallpaperPath) {
                         Theme.wallpaperPath = d.wallpaperPath;

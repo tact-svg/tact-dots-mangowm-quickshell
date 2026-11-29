@@ -376,6 +376,7 @@ PanelWindow {
                         CustomToggle { label: "Audio Module"; subtitle: "Show volume icon & percentage"; checked: Theme.showAudio; onToggled: v => { Theme.showAudio = v; ShellState.saveSettings(); } }
                         CustomToggle { label: "Battery Module"; subtitle: "Show battery icon & percentage"; checked: Theme.showBattery; onToggled: v => { Theme.showBattery = v; ShellState.saveSettings(); } }
                         CustomToggle { label: "Enable Dock"; subtitle: "Show floating dock for pinned apps"; checked: ShellState.dockEnabled; onToggled: v => { ShellState.dockEnabled = v; ShellState.saveSettings(); } }
+                        RowLayout { visible: ShellState.dockEnabled; Layout.fillWidth: true; spacing: 8; Repeater { model: [{ key: "always", label: "Always" }, { key: "autohide", label: "Auto-hide" }, { key: "smarthide", label: "Smart hide" }]; delegate: Rectangle { required property var modelData; readonly property bool selected: ShellState.dockMode === modelData.key; Layout.fillWidth: true; height: 32; radius: 9; color: selected ? Theme.accent : Theme.base; border.color: selected ? Theme.accent : Theme.border; border.width: 1; Text { anchors.centerIn: parent; text: modelData.label; font.family: Theme.fontFamily; font.pixelSize: 12; font.bold: selected; color: selected ? Theme.base : Theme.text } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.setDockMode(modelData.key) } } } }
                     }
                 }
 
