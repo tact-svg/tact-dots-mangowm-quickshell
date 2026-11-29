@@ -84,12 +84,23 @@ PanelWindow {
                             source: entry && entry.icon ? Quickshell.iconPath(entry.icon, true) : ""
                         }
 
+                        Rectangle {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.bottom: parent.bottom
+                            anchors.bottomMargin: 2
+                            width: 5; height: 5; radius: 3
+                            color: "#ffffff"
+                            z: 2
+                            visible: MangoIpc.isAppOpen(entry && entry.id ? entry.id : modelData)
+                        }
+
                         MouseArea {
                             id: dockMouse; anchors.fill: parent; hoverEnabled: true
                             acceptedButtons: Qt.LeftButton | Qt.RightButton; cursorShape: Qt.PointingHandCursor
                             onClicked: mouse => {
                                 if (!entry) return;
                                 if (mouse.button === Qt.RightButton) ShellState.togglePin(entry.id);
+                                else if (MangoIpc.focusApp(entry && entry.id ? entry.id : modelData)) {}
                                 else if (typeof entry.execute === "function") entry.execute();
                                 else if (entry.command && entry.command.length > 0) Quickshell.execDetached({ command: entry.command, workingDirectory: entry.workingDirectory || "" });
                             }
